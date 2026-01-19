@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Off Earth Data | Space Economy Intelligence</title>
+    <meta name="description" content="Probabilistic intelligence for the space economy. We score commercial viability across space subsectors so institutional investors can separate signal from hype.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --accent: #d4a84b;
+            --accent-hover: #e8bc5f;
+            --border: #2a2a2a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(10,10,10,0.95), rgba(10,10,10,0));
+            transition: background 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            color: var(--text-primary);
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--text-secondary);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem;
+            background: radial-gradient(ellipse at bottom, #1a1a2e 0%, var(--bg-primary) 60%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            font-weight: 300;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--bg-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .hero-cta:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-text {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            line-height: 1.8;
+        }
+
+        /* Index Section */
+        .index-section {
+            background: var(--bg-secondary);
+            padding: 8rem 2rem;
+        }
+
+        .index-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .tier-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .tier-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .tier-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            padding: 0.3rem 0.6rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .tier-1 .tier-label { background: #1a4d2e; color: #4ade80; }
+        .tier-2 .tier-label { background: #1e3a5f; color: #60a5fa; }
+        .tier-3 .tier-label { background: #4a3728; color: #fbbf24; }
+        .tier-4 .tier-label { background: #4a2828; color: #f87171; }
+
+        .tier-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .tier-score {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .tier-subsectors {
+            list-style: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .tier-subsectors li {
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .tier-subsectors li:last-child {
+            border-bottom: none;
+        }
+
+        /* Factors Section */
+        .factors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .factor {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .factor-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .factor-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .factor-weight {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Audience Section */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .audience-item {
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .audience-item:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 10rem 2rem;
+            background: linear-gradient(to top, #1a1a2e 0%, var(--bg-primary) 100%);
+        }
+
+        .cta-section .section-title {
+            margin-bottom: 1rem;
+        }
+
+        .cta-section .section-text {
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--accent);
+            color: var(--bg-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo {
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 5rem 1.5rem;
+            }
+
+            .index-section {
+                padding: 5rem 1.5rem;
+            }
+
+            .hero {
+                padding: 8rem 1.5rem 4rem;
+            }
+
+            .cta-section {
+                padding: 6rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">OFF EARTH DATA</div>
+        <a href="mailto:adam@offearthdata.com" class="nav-cta">CONTACT</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>OFF EARTH DATA</h1>
+            <p class="hero-subtitle">Probabilistic intelligence for the space economy. We score commercial viability across space subsectors so institutional investors can separate signal from hype.</p>
+            <a href="#index" class="hero-cta">VIEW THE INDEX</a>
+        </div>
+        <div class="scroll-indicator">
+            <span>SCROLL</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </section>
+
+    <section id="index" class="index-section">
+        <div class="index-container">
+            <span class="section-label">Q1 2025</span>
+            <h2 class="section-title">Space Economy Probability Index</h2>
+            <p class="section-text">Each subsector scored 0–100 on investment readiness using six weighted factors. Updated quarterly.</p>
+            
+            <div class="index-grid">
+                <div class="tier-card tier-1">
+                    <span class="tier-label">TIER 1: COMMERCIAL SCALE</span>
+                    <h3>Proven Markets</h3>
+                    <ul class="tier-subsectors">
+                        <li><span>Launch Services</span><span>84</span></li>
+                        <li><span>Satellite Broadband</span><span>81</span></li>
+                    </ul>
+                </div>
+                
+                <div class="tier-card tier-2">
+                    <span class="tier-label">TIER 2: GROWTH PHASE</span>
+                    <h3>Scaling Markets</h3>
+                    <ul class="tier-subsectors">
+                        <li><span>Earth Observation</span><span>67</span></li>
+                        <li><span>Lunar Logistics</span><span>56</span></li>
+                    </ul>
+                </div>
+                
+                <div class="tier-card tier-3">
+                    <span class="tier-label">TIER 3: EMERGING</span>
+                    <h3>First Revenue</h3>
+                    <ul class="tier-subsectors">
+                        <li><span>In-Orbit Servicing</span><span>50</span></li>
+                        <li><span>Orbital Refueling</span><span>40</span></li>
+                    </ul>
+                </div>
+                
+                <div class="tier-card tier-4">
+                    <span class="tier-label">TIER 4: PRE-COMMERCIAL</span>
+                    <h3>R&D Phase</h3>
+                    <ul class="tier-subsectors">
+                        <li><span>Space Mining</span><span>28</span></li>
+                        <li><span>Space Solar Power</span><span>25</span></li>
+                        <li><span>Lunar ISRU</span><span>23</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="methodology">
+        <span class="section-label">METHODOLOGY</span>
+        <h2 class="section-title">Six-Factor Scoring Model</h2>
+        <p class="section-text">Our proprietary framework synthesizes publicly available data into quantitative scores with transparent methodology.</p>
+        
+        <div class="factors-grid">
+            <div class="factor">
+                <div class="factor-number">01</div>
+                <div class="factor-name">Capital Velocity</div>
+                <div class="factor-weight">20% weight</div>
+            </div>
+            <div class="factor">
+                <div class="factor-number">02</div>
+                <div class="factor-name">Technical Readiness</div>
+                <div class="factor-weight">20% weight</div>
+            </div>
+            <div class="factor">
+                <div class="factor-number">03</div>
+                <div class="factor-name">Demand Signals</div>
+                <div class="factor-weight">20% weight</div>
+            </div>
+            <div class="factor">
+                <div class="factor-number">04</div>
+                <div class="factor-name">Cost Trajectory</div>
+                <div class="factor-weight">15% weight</div>
+            </div>
+            <div class="factor">
+                <div class="factor-number">05</div>
+                <div class="factor-name">Dependency Risk</div>
+                <div class="factor-weight">10% weight</div>
+            </div>
+            <div class="factor">
+                <div class="factor-number">06</div>
+                <div class="factor-name">Regulatory Tailwinds</div>
+                <div class="factor-weight">15% weight</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="audience">
+        <span class="section-label">WHO IT'S FOR</span>
+        <h2 class="section-title">Built for Capital Allocators</h2>
+        <p class="section-text">Disciplined analysis for investors who need to make deployment decisions in the space economy.</p>
+        
+        <div class="audience-grid">
+            <div class="audience-item">Private Equity</div>
+            <div class="audience-item">Infrastructure Funds</div>
+            <div class="audience-item">Sovereign Wealth</div>
+            <div class="audience-item">Corporate Strategy</div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <span class="section-label">GET STARTED</span>
+        <h2 class="section-title">Request the Full Index</h2>
+        <p class="section-text">The pilot report includes methodology documentation, subsector deep-dives, raw datasets, and complete data dictionary.</p>
+        <a href="mailto:adam@offearthdata.com?subject=Off Earth Data Index Request" class="cta-button">REQUEST ACCESS</a>
+    </section>
+
+    <footer>
+        <p class="footer-text">© 2025 OFF EARTH DATA · BROOKLYN, NY</p>
+    </footer>
+</body>
+</html>
